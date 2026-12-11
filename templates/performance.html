@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viva Performance Records | CareerAI</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-3 px-4">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="/dashboard">
+                <i class="fas fa-brain text-info me-2"></i>CareerAI Readiness
+            </a>
+            <a href="/dashboard" class="btn btn-outline-info btn-sm">
+                <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="glass-card p-4 mb-4">
+            <h4 class="text-info fw-bold mb-3"><i class="fas fa-microphone-alt text-info me-2"></i>Adaptive Viva Assessment Performance</h4>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover table-striped align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Assessment Topic</th>
+                            <th>Score (%)</th>
+                            <th>Feedback Rubric</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if records %}
+                            {% for r in records %}
+                                <tr>
+                                    <td>{{ loop.index }}</td>
+                                    <td><strong class="text-light">{{ r[0] }}</strong></td>
+                                    <td><span class="badge {{ 'bg-success' if r[1] >= 75 else 'bg-warning text-dark' }} fs-6">{{ r[1] }}%</span></td>
+                                    <td><small class="text-white-50">{{ r[2] }}</small></td>
+                                    <td class="text-white-50">{{ r[3] }}</td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr><td colspan="5" class="text-center py-4 text-white-50">No viva assessments recorded yet. Launch a session in the Adaptive Viva Arena!</td></tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPO Placement Officer Executive Dashboard | CareerAI</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Styles -->
+    <link href="/static/css/style.css" rel="stylesheet">
+    <style>
+        .input-group-text, .form-control, .form-select {
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5) !important;
+        }
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 0.25rem rgba(13, 202, 240, 0.25);
+            border-color: #0dcaf0 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-3 px-4">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="/tpo-admin">
+                <i class="fas fa-university text-warning fs-3 me-2"></i>
+                <span class="fs-4">College TPO <span class="text-warning">Placement Cell</span></span>
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <a href="/api/tpo/export_csv" class="btn btn-outline-success btn-sm">
+                    <i class="fas fa-file-export me-1"></i> Export Talent Roster (CSV)
+                </a>
+                <button class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#bulkUploadModal">
+                    <i class="fas fa-file-upload me-1"></i> Bulk Batch Import (CSV)
+                </button>
+                <a href="/" class="btn btn-outline-info btn-sm">
+                    <i class="fas fa-arrow-left me-1"></i> Student Portal
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid py-4 px-4">
+        <!-- Overview Stats Row -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="glass-card p-4 text-center">
+                    <small class="text-secondary fw-semibold">Total Assessed Batch</small>
+                    <h2 class="text-light mb-0 mt-2" id="tpoTotalStudents">--</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-card p-4 text-center">
+                    <small class="text-secondary fw-semibold">Batch Average Readiness</small>
+                    <h2 class="text-info mb-0 mt-2" id="tpoAvgReadiness">--%</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-card p-4 text-center">
+                    <small class="text-secondary fw-semibold">Tier-1 FAANG Ready Pool</small>
+                    <h2 class="text-success mb-0 mt-2" id="tpoTopPool">--</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-card p-4 text-center">
+                    <small class="text-secondary fw-semibold">Needs Urgent Intervention</small>
+                    <h2 class="text-danger mb-0 mt-2" id="tpoUrgentIntervention">--</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Executive Analytics Charts Row -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-7">
+                <div class="glass-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="text-light fw-bold mb-0">
+                            <i class="fas fa-chart-bar text-info me-2"></i>Academic Branch Readiness Benchmarks
+                        </h6>
+                        <span class="badge bg-primary bg-opacity-25 border border-primary text-info small">Cohort Comparison</span>
+                    </div>
+                    <div style="height: 250px;">
+                        <canvas id="branchReadinessChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="glass-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="text-light fw-bold mb-0">
+                            <i class="fas fa-chart-pie text-warning me-2"></i>Company Tier Fitment Distribution
+                        </h6>
+                        <span class="badge bg-warning bg-opacity-25 border border-warning text-warning small">Hiring Sectors</span>
+                    </div>
+                    <div style="height: 250px;">
+                        <canvas id="tierDistributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Talent Roster Table -->
+        <div class="glass-card p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                <div>
+                    <h5 class="text-light fw-bold mb-0"><i class="fas fa-users text-info me-2"></i>Batch Readiness Talent Pool</h5>
+                    <small class="text-secondary">Ranked by Machine Learning Predicted Placement Readiness Score • <span id="studentCountBadge" class="text-info fw-medium">Loading batch data...</span></small>
+                </div>
+                
+                <!-- Search & Filter Controls -->
+                <div class="d-flex align-items-center gap-2">
+                    <div class="input-group input-group-sm" style="width: 280px;">
+                        <span class="input-group-text bg-dark text-info">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" id="studentSearchInput" class="form-control bg-dark text-light" placeholder="Search by name, ID, branch...">
+                        <button class="btn btn-outline-secondary text-light" type="button" id="clearSearchBtn" title="Clear search">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <select id="branchFilterSelect" class="form-select form-select-sm bg-dark text-light" style="width: 140px;">
+                        <option value="ALL">All Branches</option>
+                        <option value="CSE">CSE</option>
+                        <option value="IT">IT</option>
+                        <option value="ECE">ECE</option>
+                        <option value="AI_DS">AI & DS</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-dark table-hover table-striped align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Branch</th>
+                            <th>CGPA</th>
+                            <th>Aptitude</th>
+                            <th>DSA</th>
+                            <th>Viva Score</th>
+                            <th>Readiness Score</th>
+                            <th>Company Tier Fitment</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tpoStudentTableBody">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Upload Modal -->
+    <div class="modal fade" id="bulkUploadModal" tabindex="-1" aria-labelledby="bulkModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-info" id="bulkModalLabel">
+                        <i class="fas fa-file-csv text-warning me-2"></i>Bulk Batch Student Import
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-white-50 small mb-3">Upload a CSV file with student records. The ML pipeline will automatically run placement readiness predictions for each candidate.</p>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-light small fw-medium">Select Batch CSV File:</label>
+                        <input type="file" id="bulkCsvFile" class="form-control bg-dark text-light border-secondary" accept=".csv">
+                    </div>
+
+                    <div class="p-3 bg-dark bg-opacity-50 rounded border border-secondary small text-white-50">
+                        <strong>Expected Columns:</strong> <code>student_id, name, branch, cgpa, aptitude_score, coding_score, dsa_score, os_score, dbms_score, networks_score, communication_score, internships_count, projects_count, viva_score</code>
+                    </div>
+
+                    <div id="bulkUploadAlert" class="mt-3 d-none"></div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-warning btn-sm px-3" id="executeBulkUploadBtn">
+                        <i class="fas fa-upload me-1"></i> Process & Import Batch
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let allStudents = [];
+        let branchChartInstance = null;
+        let tierChartInstance = null;
+
+        function renderTable(students) {
+            const tbody = document.getElementById('tpoStudentTableBody');
+            const countBadge = document.getElementById('studentCountBadge');
+            
+            if (countBadge) {
+                countBadge.innerText = `Showing ${students.length} of ${allStudents.length} students`;
+            }
+
+            if (!students || students.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="10" class="text-center py-5 text-white-50">
+                            <i class="fas fa-user-slash fa-2x mb-3 d-block text-secondary"></i>
+                            <span class="fs-6">No students match your search filter.</span>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = students.map(s => `
+                <tr>
+                    <td><code class="text-info">${s.student_id}</code></td>
+                    <td class="fw-semibold text-light">${s.name || 'Candidate'}</td>
+                    <td><span class="badge bg-secondary">${s.branch}</span></td>
+                    <td>${s.cgpa}</td>
+                    <td>${s.aptitude_score}%</td>
+                    <td>${s.dsa_score}%</td>
+                    <td><span class="badge bg-dark border border-info text-info">${s.viva_score}%</span></td>
+                    <td><strong class="text-info">${s.readiness_score}%</strong></td>
+                    <td>
+                        <span class="badge ${s.readiness_score >= 88 ? 'bg-success' : (s.readiness_score >= 75 ? 'bg-primary' : (s.readiness_score >= 60 ? 'bg-info text-dark' : 'bg-warning text-dark'))}">
+                            ${s.company_fitment || 'Evaluated'}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="/student/report?id=${s.student_id}" target="_blank" class="btn btn-outline-info btn-sm py-0 px-2" title="View Official Report">
+                            <i class="fas fa-file-alt"></i> Report
+                        </a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function filterStudents() {
+            const query = (document.getElementById('studentSearchInput').value || '').toLowerCase().trim();
+            const branch = document.getElementById('branchFilterSelect').value;
+
+            const filtered = allStudents.filter(s => {
+                const matchesBranch = (branch === 'ALL' || (s.branch && s.branch.toUpperCase() === branch.toUpperCase()));
+                const matchesQuery = !query ||
+                    (s.name && s.name.toLowerCase().includes(query)) ||
+                    (s.student_id && s.student_id.toLowerCase().includes(query)) ||
+                    (s.branch && s.branch.toLowerCase().includes(query)) ||
+                    (s.company_fitment && s.company_fitment.toLowerCase().includes(query));
+                return matchesBranch && matchesQuery;
+            });
+
+            renderTable(filtered);
+        }
+
+        async function loadAnalyticsCharts() {
+            try {
+                const res = await fetch('/api/tpo/batch_analytics');
+                const data = await res.json();
+                if (data.status === 'success') {
+                    // 1. Branch Readiness Bar Chart
+                    const bCtx = document.getElementById('branchReadinessChart').getContext('2d');
+                    if (branchChartInstance) branchChartInstance.destroy();
+                    branchChartInstance = new Chart(bCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: Object.keys(data.branch_averages),
+                            datasets: [{
+                                label: 'Average Readiness Score (%)',
+                                data: Object.values(data.branch_averages),
+                                backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'],
+                                borderRadius: 6
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: {
+                                y: { beginAtZero: true, max: 100, grid: { color: 'rgba(255,255,255,0.08)' } },
+                                x: { grid: { display: false } }
+                            }
+                        }
+                    });
+
+                    // 2. Company Tier Doughnut Chart
+                    const tCtx = document.getElementById('tierDistributionChart').getContext('2d');
+                    if (tierChartInstance) tierChartInstance.destroy();
+                    tierChartInstance = new Chart(tCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: Object.keys(data.tier_distribution),
+                            datasets: [{
+                                data: Object.values(data.tier_distribution),
+                                backgroundColor: ['#10b981', '#3b82f6', '#06b6d4', '#ef4444']
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { position: 'bottom', labels: { color: '#cbd5e1', boxWidth: 12 } }
+                            }
+                        }
+                    });
+                }
+            } catch (err) {
+                console.error('Error loading analytics charts:', err);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const searchInput = document.getElementById('studentSearchInput');
+            const branchSelect = document.getElementById('branchFilterSelect');
+            const clearBtn = document.getElementById('clearSearchBtn');
+
+            if (searchInput) searchInput.addEventListener('input', filterStudents);
+            if (branchSelect) branchSelect.addEventListener('change', filterStudents);
+            if (clearBtn) {
+                clearBtn.addEventListener('click', () => {
+                    if (searchInput) searchInput.value = '';
+                    filterStudents();
+                });
+            }
+
+            // Bulk Upload Handler
+            const bulkBtn = document.getElementById('executeBulkUploadBtn');
+            const bulkFile = document.getElementById('bulkCsvFile');
+            const bulkAlert = document.getElementById('bulkUploadAlert');
+
+            if (bulkBtn) {
+                bulkBtn.addEventListener('click', async () => {
+                    if (!bulkFile || !bulkFile.files || bulkFile.files.length === 0) {
+                        alert('Please choose a CSV file first.');
+                        return;
+                    }
+                    const formData = new FormData();
+                    formData.append('csv_file', bulkFile.files[0]);
+
+                    bulkBtn.disabled = true;
+                    bulkBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Processing...';
+
+                    try {
+                        const res = await fetch('/api/tpo/bulk_upload', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        const data = await res.json();
+                        bulkAlert.classList.remove('d-none');
+                        if (data.status === 'success') {
+                            bulkAlert.className = 'alert alert-success py-2';
+                            bulkAlert.innerText = data.message;
+                            setTimeout(() => location.reload(), 1500);
+                        } else {
+                            bulkAlert.className = 'alert alert-danger py-2';
+                            bulkAlert.innerText = data.message || 'Upload failed.';
+                        }
+                    } catch (e) {
+                        bulkAlert.classList.remove('d-none');
+                        bulkAlert.className = 'alert alert-danger py-2';
+                        bulkAlert.innerText = 'Upload error: ' + e.message;
+                    } finally {
+                        bulkBtn.disabled = false;
+                        bulkBtn.innerHTML = '<i class="fas fa-upload me-1"></i> Process & Import Batch';
+                    }
+                });
+            }
+
+            try {
+                const res = await fetch('/api/tpo/cohort_stats');
+                const data = await res.json();
+                if (data.status === 'success') {
+                    document.getElementById('tpoTotalStudents').innerText = data.total_students;
+                    document.getElementById('tpoAvgReadiness').innerText = `${data.average_readiness}%`;
+                    document.getElementById('tpoTopPool').innerText = data.top_candidates_count;
+                    document.getElementById('tpoUrgentIntervention').innerText = data.urgent_intervention_count;
+                    
+                    allStudents = data.students || [];
+                    renderTable(allStudents);
+                    loadAnalyticsCharts();
+                }
+            } catch (err) {
+                console.error('Error loading TPO stats:', err);
+            }
+        });
+    </script>
+</body>
+</html>

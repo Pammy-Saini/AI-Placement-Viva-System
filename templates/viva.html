@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mock Viva</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container" style="max-width: 850px;">
+
+    <h1>AI Placement Viva System</h1>
+    <h2>AI Mock Technical Viva</h2>
+
+    {% if results is not defined %}
+
+        <p>Answer all five technical questions below.</p>
+
+        <form method="POST" action="/viva">
+
+            {% for question in questions %}
+
+                <label>
+                    Question {{ loop.index }}:
+                    {{ question.question }}
+                </label>
+
+                <textarea
+                    name="answer_{{ loop.index0 }}"
+                    rows="4"
+                    placeholder="Write your answer here..."
+                    required
+                    style="width:100%; padding:12px; margin:10px 0; border-radius:7px; border:1px solid #ccc;"
+                ></textarea>
+
+            {% endfor %}
+
+            <button type="submit">Submit Viva Answers</button>
+
+        </form>
+
+    {% else %}
+
+        <h2>Viva Result</h2>
+
+        <h1>{{ final_score }} / 100</h1>
+
+        <h3>{{ feedback }}</h3>
+
+        <hr>
+
+        {% for item in results %}
+
+            <div style="margin:20px 0; padding:15px; background:#f1f4f8; border-radius:8px;">
+
+                <h3>{{ loop.index }}. {{ item.question }}</h3>
+
+                <p>Score: {{ item.score }} / 100</p>
+
+                <p>{{ item.feedback }}</p>
+
+            </div>
+
+        {% endfor %}
+
+        <a href="/viva">
+            <button>Attempt Again</button>
+        </a>
+
+    {% endif %}
+
+    <a href="/dashboard">
+        <button style="background:#555;">Back to Dashboard</button>
+    </a>
+
+</div>
+
+</body>
+</html>

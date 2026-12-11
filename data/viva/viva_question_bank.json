@@ -1,0 +1,909 @@
+[
+  {
+    "id": "Q001",
+    "subject": "Operating Systems",
+    "topic": "Process",
+    "difficulty": "Easy",
+    "question": "What is a process and how does it differ from a thread?",
+    "expected_answer": "A process is an executing instance of a program with its own memory address space, file handles, and resources. A thread is a lightweight execution unit within a process that shares the same address space and open files with other threads in that process.",
+    "keywords": [
+      "process",
+      "thread",
+      "address space",
+      "memory",
+      "resource",
+      "lightweight"
+    ]
+  },
+  {
+    "id": "Q002",
+    "subject": "Operating Systems",
+    "topic": "Virtual Memory",
+    "difficulty": "Medium",
+    "question": "What is virtual memory and what problem does it solve?",
+    "expected_answer": "Virtual memory is a memory management technique where secondary storage acts as an extension of RAM. It gives applications the illusion of having a large, continuous memory space and enables multiprogramming by isolating address spaces.",
+    "keywords": [
+      "virtual memory",
+      "ram",
+      "secondary storage",
+      "address space",
+      "paging",
+      "illusion"
+    ]
+  },
+  {
+    "id": "Q003",
+    "subject": "Operating Systems",
+    "topic": "Deadlock",
+    "difficulty": "Medium",
+    "question": "Explain the concept of deadlock and state the four Coffman conditions.",
+    "expected_answer": "A deadlock is a situation where a set of processes are blocked because each holds a resource and waits for another resource held by another process. The four conditions are Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait.",
+    "keywords": [
+      "deadlock",
+      "coffman",
+      "mutual exclusion",
+      "hold and wait",
+      "no preemption",
+      "circular wait"
+    ]
+  },
+  {
+    "id": "Q004",
+    "subject": "Operating Systems",
+    "topic": "Mutex",
+    "difficulty": "Medium",
+    "question": "Explain the difference between a Semaphore and a Mutex.",
+    "expected_answer": "A Mutex is a locking mechanism that provides mutually exclusive access to a single resource; only the thread that acquired the mutex can release it. A Semaphore is a signaling mechanism using integer counters that allows a fixed number of threads to access a resource.",
+    "keywords": [
+      "mutex",
+      "semaphore",
+      "lock",
+      "signaling",
+      "counter",
+      "mutual exclusion"
+    ]
+  },
+  {
+    "id": "Q005",
+    "subject": "Operating Systems",
+    "topic": "Thrashing",
+    "difficulty": "Hard",
+    "question": "What is thrashing in operating systems and how can it be resolved?",
+    "expected_answer": "Thrashing occurs when a system spends more time servicing page faults and swapping pages in and out than executing instructions. It can be resolved by reducing the degree of multiprogramming, increasing RAM, or applying the working set model.",
+    "keywords": [
+      "thrashing",
+      "page fault",
+      "swapping",
+      "working set",
+      "multiprogramming",
+      "ram"
+    ]
+  },
+  {
+    "id": "Q006",
+    "subject": "Operating Systems",
+    "topic": "Preemptive",
+    "difficulty": "Easy",
+    "question": "Explain the difference between preemptive and non-preemptive scheduling.",
+    "expected_answer": "In preemptive scheduling, the CPU can be taken away from a running process before it completes its CPU burst, such as in Round Robin or SRTF. In non-preemptive scheduling, once a process gets CPU, it runs until termination or I/O wait, like FCFS.",
+    "keywords": [
+      "preemptive",
+      "non-preemptive",
+      "cpu burst",
+      "round robin",
+      "fcfs",
+      "context switch"
+    ]
+  },
+  {
+    "id": "Q007",
+    "subject": "Operating Systems",
+    "topic": "Tlb",
+    "difficulty": "Hard",
+    "question": "What is the Translation Lookaside Buffer (TLB) and how does it speed up paging?",
+    "expected_answer": "TLB is a fast hardware associative cache inside the CPU that stores recent virtual-to-physical address translations. When a TLB hit occurs, page table access in RAM is avoided, drastically reducing memory access latency.",
+    "keywords": [
+      "tlb",
+      "cache",
+      "paging",
+      "virtual address",
+      "physical address",
+      "page table",
+      "hit"
+    ]
+  },
+  {
+    "id": "Q008",
+    "subject": "Operating Systems",
+    "topic": "Banker'S Algorithm",
+    "difficulty": "Hard",
+    "question": "Describe the Banker's Algorithm and its role in deadlock avoidance.",
+    "expected_answer": "Banker's algorithm tests for safety by simulating resource allocation for maximum possible amounts, then checks for safe states where all processes can finish without deadlocking before granting requests.",
+    "keywords": [
+      "banker's algorithm",
+      "deadlock avoidance",
+      "safe state",
+      "resource allocation",
+      "maximum demand"
+    ]
+  },
+  {
+    "id": "Q009",
+    "subject": "Operating Systems",
+    "topic": "Internal Fragmentation",
+    "difficulty": "Easy",
+    "question": "What is internal vs external fragmentation?",
+    "expected_answer": "Internal fragmentation occurs when allocated memory block is larger than requested data, leaving unused space inside the block. External fragmentation occurs when total free memory is enough, but storage is divided into non-contiguous scattered holes.",
+    "keywords": [
+      "internal fragmentation",
+      "external fragmentation",
+      "contiguous",
+      "allocated block",
+      "paging",
+      "segmentation"
+    ]
+  },
+  {
+    "id": "Q010",
+    "subject": "Operating Systems",
+    "topic": "Race Condition",
+    "difficulty": "Medium",
+    "question": "What is a race condition and how can critical sections prevent it?",
+    "expected_answer": "A race condition occurs when multiple threads concurrently read and write shared data such that the final outcome depends on the order of execution. Critical sections synchronize access using locks or semaphores so only one thread executes at a time.",
+    "keywords": [
+      "race condition",
+      "critical section",
+      "synchronization",
+      "shared data",
+      "concurrency",
+      "lock"
+    ]
+  },
+  {
+    "id": "Q011",
+    "subject": "Data Structures & Algorithms",
+    "topic": "Array",
+    "difficulty": "Easy",
+    "question": "Compare an Array with a Singly Linked List in terms of time complexity.",
+    "expected_answer": "Arrays provide O(1) random access by index but O(n) insertions and deletions except at the end. Linked lists provide O(1) insertion/deletion given a pointer to the node, but O(n) sequential search as random indexing is not possible.",
+    "keywords": [
+      "array",
+      "linked list",
+      "time complexity",
+      "random access",
+      "insertion",
+      "deletion",
+      "index"
+    ]
+  },
+  {
+    "id": "Q012",
+    "subject": "Data Structures & Algorithms",
+    "topic": "Hash Table",
+    "difficulty": "Medium",
+    "question": "How do Hash Tables handle collisions? Compare Chaining with Open Addressing.",
+    "expected_answer": "Collisions occur when two distinct keys hash to the same bucket index. In Separate Chaining, each bucket contains a linked list or red-black tree of items. In Open Addressing, collisions are resolved by probing for the next available cell via linear, quadratic, or double hashing.",
+    "keywords": [
+      "hash table",
+      "collision",
+      "chaining",
+      "open addressing",
+      "probe",
+      "bucket",
+      "hash function"
+    ]
+  },
+  {
+    "id": "Q013",
+    "subject": "Data Structures & Algorithms",
+    "topic": "Bfs",
+    "difficulty": "Easy",
+    "question": "Explain the difference between Depth First Search (DFS) and Breadth First Search (BFS).",
+    "expected_answer": "BFS explores vertices level by level using a Queue (FIFO) and is ideal for finding the shortest path in unweighted graphs. DFS explores as deep as possible along each branch using a Stack (LIFO) or recursion, useful for topological sort and cycle detection.",
+    "keywords": [
+      "bfs",
+      "dfs",
+      "queue",
+      "stack",
+      "recursion",
+      "level order",
+      "shortest path"
+    ]
+  },
+  {
+    "id": "Q014",
+    "subject": "Data Structures & Algorithms",
+    "topic": "Quicksort",
+    "difficulty": "Medium",
+    "question": "What is the worst-case and average-case time complexity of QuickSort, and why?",
+    "expected_answer": "QuickSort has average case O(n log n) when the pivot divides elements reasonably well. Worst-case is O(n^2) when the pivot is always the smallest or largest element (e.g. sorted array with first element as pivot), causing unbalanced partitioning.",
+    "keywords": [
+      "quicksort",
+      "time complexity",
+      "pivot",
+      "partitioning",
+      "worst case",
+      "average case"
+    ]
+  },
+  {
+    "id": "Q015",
+    "subject": "Data Structures & Algorithms",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "question": "Explain Dynamic Programming and the difference between Memoization and Tabulation.",
+    "expected_answer": "Dynamic Programming solves complex problems by breaking them into overlapping subproblems and optimal substructures. Memoization is top-down using recursion and caching. Tabulation is bottom-up using an iterative table starting from base cases.",
+    "keywords": [
+      "dynamic programming",
+      "memoization",
+      "tabulation",
+      "overlapping subproblems",
+      "optimal substructure",
+      "top-down",
+      "bottom-up"
+    ]
+  },
+  {
+    "id": "Q016",
+    "subject": "Data Structures & Algorithms",
+    "topic": "Red-Black Tree",
+    "difficulty": "Hard",
+    "question": "Explain the concept of a Red-Black Tree and its balancing rules.",
+    "expected_answer": "A Red-Black Tree is a self-balancing binary search tree where every node is colored red or black, the root is black, no two adjacent red nodes exist, and all paths from a node to leaf have the same number of black nodes, maintaining O(log n) operations.",
+    "keywords": [
+      "red-black tree",
+      "self-balancing",
+      "bst",
+      "color",
+      "black height",
+      "rotations"
+    ]
+  },
+  {
+    "id": "Q017",
+    "subject": "Data Structures & Algorithms",
+    "topic": "Dijkstra",
+    "difficulty": "Hard",
+    "question": "What is Dijkstra's algorithm and why does it fail with negative edge weights?",
+    "expected_answer": "Dijkstra finds the shortest path from a source to all nodes in a weighted graph using a greedy priority queue. It fails with negative edges because once a node is visited and assumed shortest, a negative edge later could offer a shorter path, violating the greedy assumption.",
+    "keywords": [
+      "dijkstra",
+      "shortest path",
+      "greedy",
+      "priority queue",
+      "negative weight",
+      "bellman-ford"
+    ]
+  },
+  {
+    "id": "Q018",
+    "subject": "Data Structures & Algorithms",
+    "topic": "Trie",
+    "difficulty": "Medium",
+    "question": "Explain the Trie data structure and its application in prefix searching.",
+    "expected_answer": "A Trie is an n-ary tree where each node represents a character of a word. It allows searching, inserting, and prefix-matching of strings in O(L) time where L is the length of the string, making it optimal for autocomplete and spell checkers.",
+    "keywords": [
+      "trie",
+      "prefix",
+      "tree",
+      "autocomplete",
+      "string search",
+      "time complexity"
+    ]
+  },
+  {
+    "id": "Q019",
+    "subject": "Data Structures & Algorithms",
+    "topic": "Heap",
+    "difficulty": "Medium",
+    "question": "What is the difference between a Max-Heap and a Min-Heap, and what is its build time complexity?",
+    "expected_answer": "In a Min-Heap, every parent node is less than or equal to its children with the minimum element at root. In a Max-Heap, parent is greater than or equal to children. Building a binary heap from an array of size n takes O(n) time using heapify.",
+    "keywords": [
+      "heap",
+      "min-heap",
+      "max-heap",
+      "priority queue",
+      "heapify",
+      "binary tree"
+    ]
+  },
+  {
+    "id": "Q020",
+    "subject": "Data Structures & Algorithms",
+    "topic": "Topological Sort",
+    "difficulty": "Hard",
+    "question": "Explain the concept of Topological Sorting in a Directed Acyclic Graph (DAG).",
+    "expected_answer": "Topological sort is a linear ordering of vertices in a DAG such that for every directed edge u -> v, vertex u comes before v. It can be computed using Kahn's algorithm (indegree queue) or DFS post-order traversal.",
+    "keywords": [
+      "topological sort",
+      "dag",
+      "directed acyclic graph",
+      "kahn's algorithm",
+      "indegree",
+      "dependencies"
+    ]
+  },
+  {
+    "id": "Q021",
+    "subject": "DBMS",
+    "topic": "Acid",
+    "difficulty": "Easy",
+    "question": "Explain ACID properties in Database Management Systems.",
+    "expected_answer": "ACID stands for Atomicity (all operations execute or none do), Consistency (database transitions from one valid state to another), Isolation (concurrent transactions execute independently without interference), and Durability (committed changes persist even during crash).",
+    "keywords": [
+      "acid",
+      "atomicity",
+      "consistency",
+      "isolation",
+      "durability",
+      "transaction",
+      "commit"
+    ]
+  },
+  {
+    "id": "Q022",
+    "subject": "DBMS",
+    "topic": "Normalization",
+    "difficulty": "Medium",
+    "question": "What is Normalization and explain 1NF, 2NF, 3NF, and BCNF.",
+    "expected_answer": "Normalization organizes data to reduce redundancy and anomalies. 1NF eliminates repeating groups and ensures atomic values. 2NF satisfies 1NF and removes partial dependencies. 3NF satisfies 2NF and removes transitive dependencies. BCNF requires that for every functional dependency X -> Y, X must be a super key.",
+    "keywords": [
+      "normalization",
+      "1nf",
+      "2nf",
+      "3nf",
+      "bcnf",
+      "redundancy",
+      "functional dependency",
+      "super key"
+    ]
+  },
+  {
+    "id": "Q023",
+    "subject": "DBMS",
+    "topic": "B-Tree",
+    "difficulty": "Hard",
+    "question": "Compare B-Tree and B+ Tree indexing. Why are B+ Trees preferred in databases?",
+    "expected_answer": "In a B-Tree, keys and record pointers are stored in both internal and leaf nodes. In a B+ Tree, only keys are stored in internal nodes while all data pointers reside in leaf nodes, which are linked as a doubly-linked list. B+ trees enable faster range scans and higher branching factors.",
+    "keywords": [
+      "b-tree",
+      "b+ tree",
+      "indexing",
+      "leaf nodes",
+      "range scan",
+      "branching factor",
+      "pointers"
+    ]
+  },
+  {
+    "id": "Q024",
+    "subject": "DBMS",
+    "topic": "Primary Key",
+    "difficulty": "Easy",
+    "question": "Explain the difference between Primary Key, Unique Key, and Foreign Key.",
+    "expected_answer": "A Primary Key uniquely identifies each record in a table and cannot be NULL (only one per table). A Unique Key also ensures uniqueness but can accept a single NULL value. A Foreign Key is a column that establishes a link to the primary key of another table enforcing referential integrity.",
+    "keywords": [
+      "primary key",
+      "unique key",
+      "foreign key",
+      "null",
+      "referential integrity",
+      "unique"
+    ]
+  },
+  {
+    "id": "Q025",
+    "subject": "DBMS",
+    "topic": "Sql Join",
+    "difficulty": "Easy",
+    "question": "What are SQL Joins? Explain INNER, LEFT, RIGHT, and FULL OUTER joins.",
+    "expected_answer": "Joins combine rows from multiple tables based on related columns. INNER JOIN returns matching rows from both tables. LEFT JOIN returns all rows from left table and matching rows from right. RIGHT JOIN returns all rows from right and matching left. FULL JOIN returns rows when match exists in either table.",
+    "keywords": [
+      "sql join",
+      "inner join",
+      "left join",
+      "right join",
+      "full outer join",
+      "relational"
+    ]
+  },
+  {
+    "id": "Q026",
+    "subject": "DBMS",
+    "topic": "Isolation Level",
+    "difficulty": "Hard",
+    "question": "What is transaction isolation level and what are dirty reads, non-repeatable reads, and phantom reads?",
+    "expected_answer": "Isolation levels control the visibility of changes between concurrent transactions: Read Uncommitted, Read Committed, Repeatable Read, and Serializable. Dirty read: reading uncommitted data. Non-repeatable read: row data changes between reads. Phantom read: new rows appear in a range query.",
+    "keywords": [
+      "isolation level",
+      "dirty read",
+      "non-repeatable read",
+      "phantom read",
+      "serializable",
+      "transaction"
+    ]
+  },
+  {
+    "id": "Q027",
+    "subject": "DBMS",
+    "topic": "2Pl",
+    "difficulty": "Hard",
+    "question": "Explain Two-Phase Locking (2PL) protocol in concurrency control.",
+    "expected_answer": "2PL ensures serializability through two phases: Growing Phase, where locks are acquired and none released; and Shrinking Phase, where locks are released and no new locks acquired. Strict 2PL holds exclusive locks until commit or abort to prevent cascading rollbacks.",
+    "keywords": [
+      "2pl",
+      "two-phase locking",
+      "growing phase",
+      "shrinking phase",
+      "serializability",
+      "concurrency control",
+      "locks"
+    ]
+  },
+  {
+    "id": "Q028",
+    "subject": "DBMS",
+    "topic": "Clustered Index",
+    "difficulty": "Medium",
+    "question": "What is the difference between Clustered and Non-Clustered index?",
+    "expected_answer": "A Clustered Index alters the physical storage order of rows in the table matching the index key (only one clustered index per table). A Non-Clustered index creates a separate structure storing key values and row locator pointers without altering physical row order.",
+    "keywords": [
+      "clustered index",
+      "non-clustered index",
+      "physical order",
+      "pointers",
+      "row locator",
+      "leaf nodes"
+    ]
+  },
+  {
+    "id": "Q029",
+    "subject": "DBMS",
+    "topic": "Cap Theorem",
+    "difficulty": "Medium",
+    "question": "Explain the CAP Theorem and its relevance to distributed databases.",
+    "expected_answer": "The CAP Theorem states that a distributed data store can simultaneously provide only two of three guarantees: Consistency (every read receives the most recent write), Availability (every request receives a non-error response), and Partition Tolerance (system continues operating despite arbitrary network dropouts).",
+    "keywords": [
+      "cap theorem",
+      "consistency",
+      "availability",
+      "partition tolerance",
+      "distributed database",
+      "nosql"
+    ]
+  },
+  {
+    "id": "Q030",
+    "subject": "DBMS",
+    "topic": "View",
+    "difficulty": "Medium",
+    "question": "What is a database View and what are Materialized Views?",
+    "expected_answer": "A regular View is a virtual table defined by a SQL query; it stores no physical data and executes the query each time it is accessed. A Materialized View stores the physical result set of the query on disk and requires periodic refresh, speeding up heavy aggregations.",
+    "keywords": [
+      "view",
+      "materialized view",
+      "virtual table",
+      "query",
+      "caching",
+      "disk storage"
+    ]
+  },
+  {
+    "id": "Q031",
+    "subject": "Computer Networks",
+    "topic": "Osi Model",
+    "difficulty": "Easy",
+    "question": "Compare the OSI Model and TCP/IP Model layer by layer.",
+    "expected_answer": "The OSI model has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application. The TCP/IP model condenses these into 4 or 5 layers: Network Access / Link, Internet, Transport, and Application, with Session and Presentation folded into Application.",
+    "keywords": [
+      "osi model",
+      "tcp/ip",
+      "layers",
+      "transport",
+      "network",
+      "application",
+      "data link"
+    ]
+  },
+  {
+    "id": "Q032",
+    "subject": "Computer Networks",
+    "topic": "Tcp",
+    "difficulty": "Medium",
+    "question": "Explain the TCP 3-Way Handshake connection establishment process.",
+    "expected_answer": "TCP establishes a reliable connection using three steps: 1) Client sends SYN packet with an initial sequence number (ISN). 2) Server responds with SYN-ACK packet acknowledging client ISN and sending its own. 3) Client replies with ACK packet. Data transfer begins afterwards.",
+    "keywords": [
+      "tcp",
+      "3-way handshake",
+      "syn",
+      "syn-ack",
+      "ack",
+      "sequence number",
+      "connection"
+    ]
+  },
+  {
+    "id": "Q033",
+    "subject": "Computer Networks",
+    "topic": "Tcp",
+    "difficulty": "Easy",
+    "question": "What is the difference between TCP and UDP? When would you use UDP over TCP?",
+    "expected_answer": "TCP is connection-oriented, reliable, orders packets, and provides flow/congestion control via ACKs. UDP is connectionless, unreliable, sends datagrams without guarantees, but has minimal latency and overhead. UDP is preferred for live video, VoIP, and gaming.",
+    "keywords": [
+      "tcp",
+      "udp",
+      "connectionless",
+      "reliable",
+      "latency",
+      "packets",
+      "datagram"
+    ]
+  },
+  {
+    "id": "Q034",
+    "subject": "Computer Networks",
+    "topic": "Dns",
+    "difficulty": "Medium",
+    "question": "How does DNS (Domain Name System) resolve a domain name to an IP address?",
+    "expected_answer": "DNS resolution begins when the client checks local browser/OS cache. If unresolved, it queries the recursive resolver, which hierarchically contacts Root DNS servers, Top-Level Domain (TLD) servers (.com, .org), and Authoritative Name Servers to return the matching A/AAAA record.",
+    "keywords": [
+      "dns",
+      "domain name",
+      "ip address",
+      "recursive resolver",
+      "root server",
+      "tld",
+      "authoritative"
+    ]
+  },
+  {
+    "id": "Q035",
+    "subject": "Computer Networks",
+    "topic": "Http",
+    "difficulty": "Medium",
+    "question": "What is the difference between HTTP, HTTPS, and how does TLS/SSL encryption work?",
+    "expected_answer": "HTTP transmits plaintext over port 80. HTTPS encrypts traffic over port 443 using TLS/SSL. In TLS handshake, client and server negotiate cipher suites, server presents digital certificate verified by a CA, and asymmetric encryption exchanges a shared symmetric session key for fast data encryption.",
+    "keywords": [
+      "http",
+      "https",
+      "ssl",
+      "tls",
+      "encryption",
+      "certificate",
+      "symmetric key",
+      "asymmetric"
+    ]
+  },
+  {
+    "id": "Q036",
+    "subject": "Computer Networks",
+    "topic": "Subnetting",
+    "difficulty": "Medium",
+    "question": "Explain Subnetting and how a Subnet Mask determines network and host portions.",
+    "expected_answer": "Subnetting divides a large IP network into smaller subnetworks to reduce broadcast domains and conserve address space. A subnet mask uses contiguous binary 1s to identify network bits and binary 0s for host bits. Bitwise ANDing IP with the mask yields the network address.",
+    "keywords": [
+      "subnetting",
+      "subnet mask",
+      "ip address",
+      "network portion",
+      "host portion",
+      "cidr",
+      "broadcast"
+    ]
+  },
+  {
+    "id": "Q037",
+    "subject": "Computer Networks",
+    "topic": "Congestion Control",
+    "difficulty": "Hard",
+    "question": "Explain Congestion Control in TCP, including Slow Start, Congestion Avoidance, and Fast Recovery.",
+    "expected_answer": "TCP controls network congestion by adjusting its Congestion Window (cwnd). In Slow Start, cwnd doubles exponentially per RTT up to ssthresh. In Congestion Avoidance, cwnd increases linearly. Upon duplicate ACKs or packet loss, Fast Retransmit and Fast Recovery halve ssthresh and resume linear growth.",
+    "keywords": [
+      "congestion control",
+      "tcp",
+      "cwnd",
+      "slow start",
+      "congestion avoidance",
+      "fast recovery",
+      "ssthresh"
+    ]
+  },
+  {
+    "id": "Q038",
+    "subject": "Computer Networks",
+    "topic": "Arp",
+    "difficulty": "Easy",
+    "question": "What is ARP (Address Resolution Protocol) and how does it map IP addresses to MAC addresses?",
+    "expected_answer": "ARP resolves a known 32-bit logical IPv4 address to a 48-bit physical MAC address on a local area network. The source broadcasts an ARP Request asking 'Who has this IP?'. The device holding that IP responds with a unicast ARP Reply containing its MAC address.",
+    "keywords": [
+      "arp",
+      "mac address",
+      "ip address",
+      "broadcast",
+      "unicast",
+      "data link layer"
+    ]
+  },
+  {
+    "id": "Q039",
+    "subject": "Computer Networks",
+    "topic": "Nat",
+    "difficulty": "Medium",
+    "question": "What is NAT (Network Address Translation) and why is it essential for IPv4 survival?",
+    "expected_answer": "NAT enables an entire private local network (RFC 1918 addresses) to share one or few public IPv4 addresses when accessing the Internet by rewriting IP header addresses and TCP/UDP port numbers (PAT). This prevented immediate exhaustion of the IPv4 address space.",
+    "keywords": [
+      "nat",
+      "network address translation",
+      "private ip",
+      "public ip",
+      "pat",
+      "port translation",
+      "ipv4"
+    ]
+  },
+  {
+    "id": "Q040",
+    "subject": "Computer Networks",
+    "topic": "Routing",
+    "difficulty": "Hard",
+    "question": "Compare distance-vector routing (RIP) and link-state routing (OSPF).",
+    "expected_answer": "Distance-vector algorithms (like RIP) exchange entire routing tables with immediate neighbors using hop counts and are vulnerable to count-to-infinity. Link-state algorithms (like OSPF) flood link-state packets to all routers and use Dijkstra's algorithm to compute shortest path tree.",
+    "keywords": [
+      "routing",
+      "distance-vector",
+      "link-state",
+      "rip",
+      "ospf",
+      "dijkstra",
+      "hop count"
+    ]
+  },
+  {
+    "id": "Q041",
+    "subject": "Python & OOPs",
+    "topic": "Oop",
+    "difficulty": "Easy",
+    "question": "Explain the four main pillars of Object-Oriented Programming (OOP).",
+    "expected_answer": "The four pillars are: 1) Encapsulation: bundling data and methods into a single class with access control. 2) Abstraction: hiding complex internal details and exposing only essential interfaces. 3) Inheritance: deriving new classes from existing classes to reuse code. 4) Polymorphism: allowing entities to take multiple forms through overloading and overriding.",
+    "keywords": [
+      "oop",
+      "encapsulation",
+      "abstraction",
+      "inheritance",
+      "polymorphism",
+      "classes",
+      "methods"
+    ]
+  },
+  {
+    "id": "Q042",
+    "subject": "Python & OOPs",
+    "topic": "Gil",
+    "difficulty": "Medium",
+    "question": "What is the Global Interpreter Lock (GIL) in CPython and how does it affect multithreading?",
+    "expected_answer": "The GIL is a mutex that prevents multiple native threads from executing Python bytecodes simultaneously in CPython. This ensures thread-safe memory management (ref counting), but limits CPU-bound multithreaded Python programs to a single CPU core. Multiprocessing bypasses the GIL.",
+    "keywords": [
+      "gil",
+      "global interpreter lock",
+      "cpython",
+      "multithreading",
+      "concurrency",
+      "cpu bound",
+      "multiprocessing"
+    ]
+  },
+  {
+    "id": "Q043",
+    "subject": "Python & OOPs",
+    "topic": "Decorator",
+    "difficulty": "Medium",
+    "question": "What are Python Decorators and how do they function under the hood?",
+    "expected_answer": "A decorator is a design pattern in Python that takes a callable function as an argument, extends or alters its behavior without modifying original source code, and returns a modified wrapper function. It relies on first-class functions and closures using the @decorator syntax.",
+    "keywords": [
+      "decorator",
+      "wrapper",
+      "closure",
+      "first-class function",
+      "function",
+      "syntax"
+    ]
+  },
+  {
+    "id": "Q044",
+    "subject": "Python & OOPs",
+    "topic": "Generator",
+    "difficulty": "Easy",
+    "question": "Explain the difference between Python Generators and normal functions. What is `yield`?",
+    "expected_answer": "A normal function executes completely and returns a single value via `return`, destroying its local state. A generator function contains `yield` statements; when called, it returns a generator iterator that produces values lazily on demand via `next()`, conserving memory for large datasets.",
+    "keywords": [
+      "generator",
+      "yield",
+      "iterator",
+      "lazy evaluation",
+      "memory",
+      "state"
+    ]
+  },
+  {
+    "id": "Q045",
+    "subject": "Python & OOPs",
+    "topic": "Garbage Collection",
+    "difficulty": "Hard",
+    "question": "How does memory management and Garbage Collection work in Python?",
+    "expected_answer": "Python manages memory through private heaps and automatic memory management. Primary garbage collection uses reference counting: when an object's reference counter drops to zero, its memory is freed immediately. A cyclic garbage collector detects and cleans isolated reference cycles.",
+    "keywords": [
+      "garbage collection",
+      "memory management",
+      "reference counting",
+      "cyclic garbage collector",
+      "heap",
+      "destructor"
+    ]
+  },
+  {
+    "id": "Q046",
+    "subject": "Python & OOPs",
+    "topic": "Mro",
+    "difficulty": "Hard",
+    "question": "Explain Method Resolution Order (MRO) in Python and the C3 Linearization algorithm.",
+    "expected_answer": "MRO defines the order in which Python searches for attributes and methods across multiple inherited parent classes. Python uses the C3 Linearization algorithm, which preserves local precedence order and monotonicity without ambiguity (diamond problem). Accessible via `cls.__mro__`.",
+    "keywords": [
+      "mro",
+      "method resolution order",
+      "c3 linearization",
+      "multiple inheritance",
+      "diamond problem",
+      "hierarchy"
+    ]
+  },
+  {
+    "id": "Q047",
+    "subject": "Python & OOPs",
+    "topic": "Shallow Copy",
+    "difficulty": "Easy",
+    "question": "What is the difference between `deepcopy` and `shallow copy` in Python?",
+    "expected_answer": "A shallow copy creates a new compound object and inserts references into it to the objects found in the original. A deep copy creates a new object and recursively copies all nested objects inside it, ensuring complete independence from changes to the original.",
+    "keywords": [
+      "shallow copy",
+      "deep copy",
+      "reference",
+      "mutable",
+      "nested objects",
+      "copy module"
+    ]
+  },
+  {
+    "id": "Q048",
+    "subject": "Python & OOPs",
+    "topic": "Args",
+    "difficulty": "Easy",
+    "question": "Explain `*args` and `**kwargs` in Python function definitions.",
+    "expected_answer": "`*args` allows a function to accept any number of positional arguments as a tuple. `**kwargs` allows passing an arbitrary number of keyword/named arguments as a dictionary. They provide flexibility for wrappers, decorators, and generic APIs.",
+    "keywords": [
+      "args",
+      "kwargs",
+      "positional arguments",
+      "keyword arguments",
+      "tuple",
+      "dictionary"
+    ]
+  },
+  {
+    "id": "Q049",
+    "subject": "Python & OOPs",
+    "topic": "Abstract Base Class",
+    "difficulty": "Medium",
+    "question": "What are Abstract Base Classes (ABCs) in Python and how do you define them?",
+    "expected_answer": "Abstract Base Classes define common interfaces and enforce that derived subclasses implement specific methods before instantiation. They are defined using the `abc` module with the `@abstractmethod` decorator and inheriting from `ABC`.",
+    "keywords": [
+      "abstract base class",
+      "abc",
+      "abstractmethod",
+      "interface",
+      "subclass",
+      "inheritance"
+    ]
+  },
+  {
+    "id": "Q050",
+    "subject": "Python & OOPs",
+    "topic": "Context Manager",
+    "difficulty": "Medium",
+    "question": "Explain context managers in Python and the `__enter__` and `__exit__` methods.",
+    "expected_answer": "Context managers manage resources cleanly (like files or database connections) ensuring setup and teardown actions occur reliably even if exceptions are raised. Used with the `with` statement, executing `__enter__` on entry and `__exit__` on scope exit.",
+    "keywords": [
+      "context manager",
+      "with statement",
+      "enter",
+      "exit",
+      "resource management",
+      "exception handling"
+    ]
+  },
+  {
+    "id": "Q051",
+    "subject": "System Design & Architecture",
+    "topic": "Horizontal Scaling",
+    "difficulty": "Easy",
+    "question": "What is Horizontal Scaling vs Vertical Scaling, and what are their trade-offs?",
+    "expected_answer": "Vertical scaling (scaling up) adds more CPU, RAM, or storage to a single server; it is simple but hits hardware limits and creates a single point of failure. Horizontal scaling (scaling out) adds more commodity machines to the pool; it is fault-tolerant and elastic but requires distributed load balancing and data consistency management.",
+    "keywords": [
+      "horizontal scaling",
+      "vertical scaling",
+      "scale up",
+      "scale out",
+      "load balancer",
+      "fault tolerance",
+      "distributed"
+    ]
+  },
+  {
+    "id": "Q052",
+    "subject": "System Design & Architecture",
+    "topic": "Load Balancer",
+    "difficulty": "Medium",
+    "question": "Explain Load Balancing algorithms: Round Robin, Weighted Round Robin, Least Connections, and Consistent Hashing.",
+    "expected_answer": "Round Robin rotates requests sequentially across servers. Weighted Round Robin assigns more traffic to higher-capacity servers. Least Connections directs requests to the server with fewest active connections. Consistent Hashing maps keys and servers to a hash ring, minimizing key remapping during server addition/removal.",
+    "keywords": [
+      "load balancer",
+      "round robin",
+      "least connections",
+      "consistent hashing",
+      "hash ring",
+      "traffic distribution"
+    ]
+  },
+  {
+    "id": "Q053",
+    "subject": "System Design & Architecture",
+    "topic": "Caching",
+    "difficulty": "Hard",
+    "question": "What are Caching strategies: Cache-Aside, Write-Through, Write-Back, and Write-Around?",
+    "expected_answer": "Cache-Aside reads from cache first; on miss, loads from DB and updates cache. Write-Through writes simultaneously to cache and DB, ensuring consistency. Write-Back writes to cache immediately and asynchronously writes to DB later, maximizing write speed. Write-Around writes directly to DB without updating cache.",
+    "keywords": [
+      "caching",
+      "cache-aside",
+      "write-through",
+      "write-back",
+      "write-around",
+      "database",
+      "latency",
+      "redis"
+    ]
+  },
+  {
+    "id": "Q054",
+    "subject": "System Design & Architecture",
+    "topic": "Monolith",
+    "difficulty": "Medium",
+    "question": "Compare Monolithic architecture and Microservices architecture.",
+    "expected_answer": "Monolith bundles all business modules into a single codebase and deployable artifact; simple to develop initially, but difficult to scale independently. Microservices split the app into loosely coupled, autonomous services communicating via REST or gRPC; enables independent scaling and tech stacks, but increases deployment and distributed system complexity.",
+    "keywords": [
+      "monolith",
+      "microservices",
+      "loosely coupled",
+      "scalability",
+      "deployment",
+      "grpc",
+      "rest api"
+    ]
+  },
+  {
+    "id": "Q055",
+    "subject": "System Design & Architecture",
+    "topic": "Message Queue",
+    "difficulty": "Medium",
+    "question": "Explain Message Queues (e.g., Kafka, RabbitMQ) and asynchronous processing benefits.",
+    "expected_answer": "Message queues decouple producers and consumers through asynchronous message passing. Benefits include smoothing out traffic spikes (backpressure/rate-limiting), improving fault tolerance (messages persist until acknowledged), and enabling event-driven asynchronous decoupled architectures.",
+    "keywords": [
+      "message queue",
+      "kafka",
+      "rabbitmq",
+      "asynchronous",
+      "producer",
+      "consumer",
+      "decoupling",
+      "backpressure"
+    ]
+  }
+]

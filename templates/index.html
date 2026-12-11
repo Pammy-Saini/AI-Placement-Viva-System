@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Based Placement Readiness & Personalized Adaptive Assessment System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link href="/static/css/style.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-3 px-4 sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+                <i class="fas fa-brain text-info fs-3 me-2"></i>
+                <span class="fs-4">Career<span class="text-info">AI</span> Readiness</span>
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <span class="badge bg-primary bg-opacity-25 border border-primary text-info px-3 py-2">
+                    <i class="fas fa-microchip me-1"></i> Dual AI Engine Active
+                </span>
+                <a href="/student/report?id=STU-DEMO-01" target="_blank" class="btn btn-outline-warning btn-sm">
+                    <i class="fas fa-file-pdf me-1"></i> Official Report
+                </a>
+                <a href="/history" class="btn btn-outline-secondary btn-sm"><i class="fas fa-history me-1"></i> Records</a>
+<a href="/logout" class="btn btn-outline-danger btn-sm"><i class="fas fa-sign-out-alt me-1"></i> Logout</a>
+<a href="/tpo-admin" class="btn btn-outline-info btn-sm">
+                    <i class="fas fa-user-shield me-1"></i> TPO Admin Portal
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container-fluid py-4 px-4">
+        <!-- Top Navigation Pills / Tabs -->
+        <ul class="nav nav-pills justify-content-center mb-4 gap-2 flex-wrap" id="mainTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="tab-dashboard-btn" data-bs-toggle="pill" data-bs-target="#tab-dashboard" type="button" role="tab">
+                    <i class="fas fa-chart-line me-1"></i> Placement Readiness
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-viva-btn" data-bs-toggle="pill" data-bs-target="#tab-viva" type="button" role="tab">
+                    <i class="fas fa-microphone-alt me-1"></i> Adaptive Viva Arena <span class="badge bg-danger ms-1" style="font-size: 0.65rem;">VOICE</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-coding-btn" data-bs-toggle="pill" data-bs-target="#tab-coding" type="button" role="tab">
+                    <i class="fas fa-code me-1"></i> DSA Coding Arena
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-mcq-btn" data-bs-toggle="pill" data-bs-target="#tab-mcq" type="button" role="tab">
+                    <i class="fas fa-tasks me-1"></i> MCQ Assessment
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-ats-btn" data-bs-toggle="pill" data-bs-target="#tab-ats" type="button" role="tab">
+                    <i class="fas fa-file-invoice me-1"></i> AI Resume ATS Scanner
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-benchmarks-btn" data-bs-toggle="pill" data-bs-target="#tab-benchmarks" type="button" role="tab">
+                    <i class="fas fa-award me-1"></i> ML Benchmarks & XAI
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-profile-btn" data-bs-toggle="pill" data-bs-target="#tab-profile" type="button" role="tab">
+                    <i class="fas fa-user-graduate me-1"></i> Student Profile
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Contents -->
+        <div class="tab-content" id="mainTabContent">
+
+            <!-- TAB 1: PLACEMENT READINESS DASHBOARD -->
+            <div class="tab-pane fade show active" id="tab-dashboard" role="tabpanel">
+                <div class="row g-4">
+                    <!-- Left Column: Metrics & Company Fitment -->
+                    <div class="col-lg-4">
+                        <!-- Readiness Score Card -->
+                        <div class="glass-card p-4 text-center mb-4">
+                            <h5 class="text-secondary fw-semibold mb-3">Overall Placement Readiness</h5>
+                            <div class="metric-circle my-3">
+                                <span class="score-value text-info" id="readinessScoreValue">--%</span>
+                                <small class="text-white-50">Readiness</small>
+                            </div>
+                            <div class="mb-3">
+                                <span id="readinessCategoryBadge" class="badge bg-secondary fs-6 py-2 px-3">Evaluating...</span>
+                            </div>
+                            <div class="p-3 bg-dark bg-opacity-50 rounded border border-secondary text-start mb-3">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-white-50 small">Placement Probability:</span>
+                                    <strong class="text-success" id="placementProbValue">--%</strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-white-50 small">Primary Model:</span>
+                                    <span class="text-info small">Random Forest + Logistic Reg</span>
+                                </div>
+                            </div>
+                            <a href="/student/report?id=STU-DEMO-01" target="_blank" class="btn btn-outline-info btn-sm w-100">
+                                <i class="fas fa-file-pdf me-1"></i> Print / Download Placement Report
+                            </a>
+                        </div>
+
+                        <!-- Company Tier Fitment Benchmarks -->
+                        <div class="glass-card p-4">
+                            <h5 class="text-light fw-semibold mb-3"><i class="fas fa-building text-info me-2"></i>Company Tier Fitment</h5>
+                            
+                            <!-- Tier 1 -->
+                            <div class="tier-card mb-3 p-3 rounded bg-dark border border-secondary">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="fw-medium text-light small">Tier-1: FAANG & Top Tech</span>
+                                    <span class="badge bg-secondary" id="tier-faang-status">Evaluating</span>
+                                </div>
+                                <div class="progress progress-custom mb-1" style="height: 8px;">
+                                    <div class="progress-bar bg-info" id="tier-faang-bar" style="width: 0%"></div>
+                                </div>
+                                <div class="text-end"><small class="text-white-50" id="tier-faang-pct">0% Match</small></div>
+                            </div>
+
+                            <!-- Tier 2 -->
+                            <div class="tier-card mb-3 p-3 rounded bg-dark border border-secondary">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="fw-medium text-light small">Tier-2: High-Growth Product</span>
+                                    <span class="badge bg-secondary" id="tier-product-status">Evaluating</span>
+                                </div>
+                                <div class="progress progress-custom mb-1" style="height: 8px;">
+                                    <div class="progress-bar bg-primary" id="tier-product-bar" style="width: 0%"></div>
+                                </div>
+                                <div class="text-end"><small class="text-white-50" id="tier-product-pct">0% Match</small></div>
+                            </div>
+
+                            <!-- Tier 3 -->
+                            <div class="tier-card p-3 rounded bg-dark border border-secondary">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="fw-medium text-light small">Tier-3: Global IT Services</span>
+                                    <span class="badge bg-secondary" id="tier-service-status">Evaluating</span>
+                                </div>
+                                <div class="progress progress-custom mb-1" style="height: 8px;">
+                                    <div class="progress-bar bg-success" id="tier-service-bar" style="width: 0%"></div>
+                                </div>
+                                <div class="text-end"><small class="text-white-50" id="tier-service-pct">0% Match</small></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Middle Column: Competency Radar Chart & Weaknesses -->
+                    <div class="col-lg-5">
+                        <div class="glass-card p-4 mb-4">
+                            <h5 class="text-light fw-semibold mb-3"><i class="fas fa-spider text-info me-2"></i>Multi-Subject Competency Matrix</h5>
+                            <div style="height: 320px;">
+                                <canvas id="competencyRadarChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-4">
+                            <h5 class="text-warning fw-semibold mb-3"><i class="fas fa-stethoscope text-warning me-2"></i>Diagnosed Critical Weak Areas</h5>
+                            <ul class="list-group list-group-flush mb-3" id="weakAreasList">
+                                <!-- Populated dynamically -->
+                            </ul>
+                            <h6 class="text-info fw-semibold mb-2">Immediate Remediation Action Items:</h6>
+                            <div id="recommendationsList">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: 14-Day Recovery Roadmap -->
+                    <div class="col-lg-3">
+                        <div class="glass-card p-4" style="max-height: 850px; overflow-y: auto;">
+                            <h5 class="text-info fw-semibold mb-2"><i class="fas fa-calendar-alt text-info me-2"></i>14-Day Study Plan</h5>
+                            <p class="text-white-50 small mb-4">AI-personalized daily roadmap targeting your specific diagnosed weaknesses.</p>
+                            <div class="roadmap-timeline" id="roadmapScheduleContainer">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: ADAPTIVE VIVA ARENA -->
+            <div class="tab-pane fade" id="tab-viva" role="tabpanel">
+                <div class="row justify-content-center">
+                    <div class="col-lg-9">
+                        <div class="glass-card p-4">
+                            <!-- Header & Controls -->
+                            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-3 border-bottom border-secondary gap-2">
+                                <div>
+                                    <h4 class="text-info fw-bold mb-1"><i class="fas fa-comments text-info me-2"></i>AI Adaptive Viva Arena</h4>
+                                    <small class="text-white-50">Computerized Adaptive Testing (CAT) with NLP Difficulty Classification & Voice Synthesis</small>
+                                </div>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="form-check form-switch text-light">
+                                        <input class="form-check-input" type="checkbox" id="vivaVoiceToggle" checked>
+                                        <label class="form-check-label small" for="vivaVoiceToggle">Voice Read-Out (TTS)</label>
+                                    </div>
+                                    <select class="form-select form-select-sm bg-dark text-light border-secondary" id="vivaSubjectSelect" style="width: 170px;">
+                                        <option value="All">All Core Subjects</option>
+                                        <option value="Operating Systems">Operating Systems</option>
+                                        <option value="Data Structures & Algorithms">DSA</option>
+                                        <option value="DBMS">DBMS</option>
+                                        <option value="Computer Networks">Networks</option>
+                                        <option value="Python & OOPs">Python & OOPs</option>
+                                        <option value="System Design & Architecture">System Design</option>
+                                    </select>
+                                    <button class="btn btn-primary btn-sm px-3" id="startVivaBtn">
+                                        <i class="fas fa-play me-1"></i> Start Viva
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Live Difficulty & Progress Meters -->
+                            <div class="d-flex justify-content-between align-items-center mb-3 p-2 bg-dark rounded border border-secondary flex-wrap gap-2">
+                                <div>
+                                    <span class="badge bg-secondary me-2" id="vivaProgressBadge">Question 0 of 5</span>
+                                    <span class="badge badge-diff-medium" id="vivaLiveDifficultyBadge">Difficulty: Anchor (Medium)</span>
+                                </div>
+                                <div>
+                                    <span class="badge bg-dark border border-secondary text-info px-3 py-2" id="vivaTimerBadge">⏱️ 60s Remaining</span>
+                                </div>
+                            </div>
+
+                            <!-- Audio Waveform Visualizer -->
+                            <div id="vivaWaveform" class="d-none text-center py-2 mb-2 bg-dark bg-opacity-50 rounded border border-danger">
+                                <span class="spinner-grow spinner-grow-sm text-danger me-2" role="status"></span>
+                                <span class="text-danger fw-medium small">Listening to microphone input... (Speak your answer clearly)</span>
+                            </div>
+
+                            <!-- Interactive Chat Arena -->
+                            <div class="viva-arena mb-3" id="vivaChatArena">
+                                <div class="text-center text-white-50 py-5">
+                                    <i class="fas fa-headset fa-3x mb-3 text-secondary"></i>
+                                    <h5>Welcome to the AI Viva Assessment</h5>
+                                    <p class="small">Click "Start Viva" to begin. You can either type your answers or click "Speak Answer" to speak into your microphone.</p>
+                                </div>
+                            </div>
+
+                            <!-- Input Bar -->
+                            <div class="input-group">
+                                <button class="btn btn-outline-info" id="micToggleBtn" type="button">
+                                    <i class="fas fa-microphone"></i> Speak Answer
+                                </button>
+                                <textarea class="form-control bg-dark text-light border-secondary" id="vivaAnswerInput" rows="2" placeholder="Type or dictate your technical explanation here..." disabled></textarea>
+                                <button class="btn btn-info px-4" id="submitVivaAnswerBtn" type="button" disabled>
+                                    <i class="fas fa-paper-plane me-1"></i> Submit
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: DSA CODING ARENA -->
+            <div class="tab-pane fade" id="tab-coding" role="tabpanel">
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <div class="glass-card p-4">
+                            <h5 class="text-info fw-bold mb-3"><i class="fas fa-code text-info me-2"></i>DSA Coding Challenges</h5>
+                            <p class="text-white-50 small mb-3">Select a challenge to solve. Code is automatically evaluated against unit test cases.</p>
+                            <div id="problemListContainer">
+                                <!-- Problems loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="glass-card p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom border-secondary">
+                                <div>
+                                    <h4 class="text-light fw-bold mb-0" id="problemTitle">Select a Problem</h4>
+                                    <small class="text-white-50" id="problemCategory">Category</small>
+                                </div>
+                                <span class="badge bg-success" id="problemDifficulty">Easy</span>
+                            </div>
+
+                            <p class="text-light small mb-3" id="problemDescription"></p>
+
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label text-white-50 small fw-medium mb-0">Python 3 Solution Editor:</label>
+                                <div>
+                                    <button class="btn btn-outline-secondary btn-sm me-2" id="resetCodeBtn">Reset</button>
+                                    <button class="btn btn-success btn-sm px-3" id="runCodeBtn">
+                                        <i class="fas fa-play me-1"></i> Run Code & Validate Tests
+                                    </button>
+                                </div>
+                            </div>
+
+                            <textarea id="codeEditorInput" class="form-control font-monospace bg-black text-light border-secondary mb-3" rows="9" style="font-size: 0.9rem; tab-size: 4;"></textarea>
+
+                            <!-- Running Spinner -->
+                            <div class="text-center py-2 d-none" id="codeRunningSpinner">
+                                <span class="spinner-border spinner-border-sm text-info me-2"></span>
+                                <span class="text-info small">Executing test cases in Python sandbox...</span>
+                            </div>
+
+                            <!-- Results Container -->
+                            <div id="codeResultsContainer" class="d-none">
+                                <div id="codeResultsSummary"></div>
+                                <table class="table table-dark table-sm table-bordered align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Test #</th>
+                                            <th>Input</th>
+                                            <th>Expected</th>
+                                            <th>Actual Output</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="testCasesTbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: MCQ ASSESSMENT TEST CENTER -->
+            <div class="tab-pane fade" id="tab-mcq" role="tabpanel">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="glass-card p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom border-secondary">
+                                <div>
+                                    <h4 class="text-info fw-bold mb-1"><i class="fas fa-tasks text-info me-2"></i>Core CS & Aptitude MCQ Assessment</h4>
+                                    <small class="text-white-50">Timed diagnostic test. Results automatically feed into your Placement Readiness score.</small>
+                                </div>
+                                <span class="badge bg-primary px-3 py-2">10 Questions</span>
+                            </div>
+
+                            <div id="mcqQuestionsContainer">
+                                <!-- Loaded dynamically -->
+                            </div>
+
+                            <div class="text-end mt-4">
+                                <button class="btn btn-success px-4 py-2" id="submitMCQTestBtn">
+                                    <i class="fas fa-check-circle me-1"></i> Submit & Grade Assessment
+                                </button>
+                            </div>
+
+                            <!-- Results Card -->
+                            <div class="alert alert-info mt-4 d-none" id="mcqResultCard">
+                                <h5 class="alert-heading"><i class="fas fa-award me-2"></i>Assessment Results</h5>
+                                <p id="mcqScoreSummary" class="mb-0"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: AI RESUME ATS SCANNER -->
+            <div class="tab-pane fade" id="tab-ats" role="tabpanel">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="glass-card p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h4 class="text-info fw-bold mb-1"><i class="fas fa-file-invoice text-info me-2"></i>AI Resume ATS Scanner & Skill Gap Analyzer</h4>
+                                    <p class="text-white-50 small mb-0">Upload your resume file (PDF, Word, or TXT) or paste text to evaluate ATS score against industry tech roles.</p>
+                                </div>
+                                <span class="badge bg-primary bg-opacity-25 border border-primary text-info px-3 py-2">
+                                    <i class="fas fa-robot me-1"></i> NLP Parser Active
+                                </span>
+                            </div>
+
+                            <!-- Target Role Selector Bar -->
+                            <div class="p-3 bg-dark bg-opacity-50 rounded border border-secondary mb-4">
+                                <div class="row align-items-center g-3">
+                                    <div class="col-md-7">
+                                        <label class="form-label text-light fw-medium mb-1"><i class="fas fa-bullseye text-warning me-1"></i> Target Industry Role Benchmark:</label>
+                                        <select class="form-select bg-dark text-light border-secondary" id="resumeRoleSelect">
+                                            <option value="software_engineer">Software Development Engineer (SDE / Core)</option>
+                                            <option value="data_science">Data Scientist / Machine Learning Engineer</option>
+                                            <option value="full_stack">Full-Stack Web Developer (MERN / React / Node)</option>
+                                            <option value="devops_cloud">DevOps & Cloud Engineer (AWS / Docker / K8s)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-5 text-md-end pt-md-4">
+                                        <button class="btn btn-info px-4 py-2 w-100 fw-semibold" id="scanResumeBtn">
+                                            <i class="fas fa-search me-1"></i> Run AI ATS Analysis
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Input Dual Mode: Upload File OR Paste Text -->
+                            <div class="row g-4 mb-4">
+                                <!-- Upload Card -->
+                                <div class="col-md-6">
+                                    <div class="p-3 bg-dark rounded border border-secondary h-100 d-flex flex-column justify-content-between">
+                                        <div>
+                                            <h6 class="text-info fw-bold mb-2">
+                                                <i class="fas fa-file-upload me-2"></i>Option 1: Upload Resume File
+                                            </h6>
+                                            <p class="text-white-50 small mb-3">Supports <strong>PDF (.pdf)</strong>, <strong>Word (.docx)</strong>, or <strong>Text (.txt)</strong>.</p>
+                                            
+                                            <div class="upload-dropzone p-4 text-center border border-dashed rounded mb-2" id="resumeDropzone" style="border-style: dashed !important; border-color: #3b82f6 !important; cursor: pointer; background: rgba(59, 130, 246, 0.05);">
+                                                <i class="fas fa-cloud-upload-alt text-info fa-2x mb-2"></i>
+                                                <div class="text-light fw-medium small">Click to Browse or Drag & Drop Resume File</div>
+                                                <span class="text-white-50 extra-small" style="font-size: 0.75rem;">Max 5MB (PDF, DOCX, TXT)</span>
+                                                <input type="file" id="resumeFileInput" accept=".pdf,.docx,.txt" class="d-none">
+                                            </div>
+                                            
+                                            <div id="fileSelectedInfo" class="d-none p-2 rounded bg-primary bg-opacity-10 border border-primary text-light small d-flex align-items-center justify-content-between mt-2">
+                                                <div class="d-flex align-items-center text-truncate me-2">
+                                                    <i class="fas fa-file-pdf text-danger me-2" id="fileTypeIcon"></i>
+                                                    <span id="selectedFileName" class="fw-medium text-truncate">resume.pdf</span>
+                                                </div>
+                                                <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" id="clearFileBtn" title="Remove file">&times;</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Paste Text Card -->
+                                <div class="col-md-6">
+                                    <div class="p-3 bg-dark rounded border border-secondary h-100">
+                                        <h6 class="text-info fw-bold mb-2">
+                                            <i class="fas fa-paste me-2"></i>Option 2: Or Paste Resume Text
+                                        </h6>
+                                        <p class="text-white-50 small mb-2">Copy & paste work experience, skills, projects, and summary:</p>
+                                        <textarea class="form-control bg-dark text-light border-secondary" id="resumeTextInput" rows="6" placeholder="Paste your resume content, technical skills, projects, and achievements here..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Loading Spinner Indicator -->
+                            <div class="text-center py-4 d-none" id="atsLoadingIndicator">
+                                <div class="spinner-border text-info" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <div class="text-info mt-2 fw-medium">Extracting resume content & benchmarking keywords...</div>
+                            </div>
+
+                            <!-- Results Section -->
+                            <div class="card bg-dark border-secondary p-4 d-none" id="atsResultsCard">
+                                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom border-secondary">
+                                    <div>
+                                        <h4 class="text-light mb-0">ATS Match Score: <span class="text-info fw-bold" id="atsScoreText">--%</span></h4>
+                                        <small class="text-white-50" id="atsRoleBenchmarkText">Role: SDE Benchmark</small>
+                                    </div>
+                                    <span class="badge fs-6 px-3 py-2" id="atsStatusBadge">Evaluated</span>
+                                </div>
+
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <div class="p-3 bg-dark bg-opacity-75 rounded border border-success border-opacity-25 h-100">
+                                            <strong class="text-success small d-block mb-2">
+                                                <i class="fas fa-check-circle me-1"></i> Matched Essential & Bonus Skills:
+                                            </strong>
+                                            <div id="atsMatchedSkills"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="p-3 bg-dark bg-opacity-75 rounded border border-danger border-opacity-25 h-100">
+                                            <strong class="text-danger small d-block mb-2">
+                                                <i class="fas fa-exclamation-triangle me-1"></i> Missing Core Skills (Skill Gap):
+                                            </strong>
+                                            <div id="atsMissingSkills"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 bg-dark bg-opacity-75 rounded border border-info border-opacity-25">
+                                    <strong class="text-info small d-block mb-2">
+                                        <i class="fas fa-lightbulb me-1"></i> Actionable ATS Optimization Recommendations:
+                                    </strong>
+                                    <ul id="atsRecommendations" class="ps-3 mb-0 text-light small"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 6: ML BENCHMARKS & EXPLAINABLE AI -->
+            <div class="tab-pane fade" id="tab-benchmarks" role="tabpanel">
+                <div class="glass-card p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary">
+                        <div>
+                            <h4 class="text-info fw-bold mb-1"><i class="fas fa-award text-warning me-2"></i>Machine Learning Benchmark & Algorithm Evaluation Suite</h4>
+                            <p class="text-white-50 small mb-0">5-Fold Cross-Validation performance metrics across 1,200 student records for final-year defense.</p>
+                        </div>
+                        <span class="badge bg-success px-3 py-2">Rigorous 5-Fold Cross Validation</span>
+                    </div>
+
+                    <!-- Model Comparison Table -->
+                    <div class="table-responsive mb-4">
+                        <table class="table table-dark table-hover table-striped align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>Accuracy</th>
+                                    <th>Precision</th>
+                                    <th>Recall</th>
+                                    <th>F1-Score</th>
+                                    <th>ROC-AUC</th>
+                                    <th>Latency</th>
+                                    <th>Role in Pipeline</th>
+                                </tr>
+                            </thead>
+                            <tbody id="benchmarkModelsTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Feature Importance Chart -->
+                    <div class="col-lg-7">
+                        <div class="glass-card p-4">
+                            <h5 class="text-light fw-bold mb-2"><i class="fas fa-project-diagram text-info me-2"></i>Explainable AI: Feature Attribution (SHAP-style)</h5>
+                            <p class="text-white-50 small mb-3">Relative feature importance contribution to predicted placement readiness.</p>
+                            <div style="height: 280px;">
+                                <canvas id="featureImportanceChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAT IRT Theory Card -->
+                    <div class="col-lg-5">
+                        <div class="glass-card p-4">
+                            <h5 class="text-warning fw-bold mb-2"><i class="fas fa-square-root-alt text-warning me-2"></i>Adaptive Testing Mathematical Model</h5>
+                            <p class="text-white-50 small mb-3">1-Parameter Logistic Item Response Theory (1PL-IRT / Rasch Formulation):</p>
+                            
+                            <div class="p-3 bg-dark rounded border border-secondary font-monospace text-info small mb-3">
+                                P(Y_i = 1 | &theta;) = 1 / (1 + e^-( &theta; - b_i ))
+                            </div>
+                            <div class="p-3 bg-dark rounded border border-secondary font-monospace text-warning small mb-3">
+                                &theta;_(n+1) = &theta;_n + &alpha; &middot; ( y_n - P(&theta;_n) )
+                            </div>
+                            <ul class="text-white-50 small ps-3 mb-0">
+                                <li><strong>&theta; (Theta):</strong> Dynamic student latent ability estimate.</li>
+                                <li><strong>b_i:</strong> Question difficulty threshold (Easy: -1.0, Med: 0.0, Hard: +1.0).</li>
+                                <li><strong>&alpha;:</strong> Adaptation step learning rate (0.35).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 7: STUDENT PROFILE & PREDICTOR -->
+            <div class="tab-pane fade" id="tab-profile" role="tabpanel">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="glass-card p-4">
+                            <h4 class="text-info fw-bold mb-3"><i class="fas fa-user-edit text-info me-2"></i>Update Student Academic & Skill Profile</h4>
+                            
+                            <form id="studentProfileForm">
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label text-light small">Student Name</label>
+                                        <input type="text" class="form-control bg-dark text-light border-secondary" id="input_name">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label text-light small">Student ID / Roll No</label>
+                                        <input type="text" class="form-control bg-dark text-light border-secondary" id="input_student_id">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label text-light small">Engineering Branch</label>
+                                        <select class="form-select bg-dark text-light border-secondary" id="input_branch">
+                                            <option value="CSE">Computer Science & Engineering (CSE)</option>
+                                            <option value="IT">Information Technology (IT)</option>
+                                            <option value="ECE">Electronics & Communication (ECE)</option>
+                                            <option value="AI_DS">Artificial Intelligence & Data Science</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label text-light small">CGPA (out of 10.0)</label>
+                                        <input type="number" step="0.01" class="form-control bg-dark text-light border-secondary" id="input_cgpa">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label text-light small">10th Percentage (%)</label>
+                                        <input type="number" step="0.1" class="form-control bg-dark text-light border-secondary" id="input_tenth_percentage">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label text-light small">12th Percentage (%)</label>
+                                        <input type="number" step="0.1" class="form-control bg-dark text-light border-secondary" id="input_twelfth_percentage">
+                                    </div>
+                                </div>
+
+                                <h6 class="text-info mt-4 mb-3"><i class="fas fa-chart-bar me-1"></i> Subject Assessment Scores (0 - 100)</h6>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-3">
+                                        <label class="form-label text-light small">Aptitude Score</label>
+                                        <input type="number" class="form-control bg-dark text-light border-secondary" id="input_aptitude_score">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label text-light small">Coding Score</label>
+                                        <input type="number" class="form-control bg-dark text-light border-secondary" id="input_coding_score">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label text-light small">DSA Score</label>
+                                        <input type="number" class="form-control bg-dark text-light border-secondary" id="input_dsa_score">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label text-light small">Viva Score</label>
+                                        <input type="number" class="form-control bg-dark text-light border-secondary" id="input_viva_score">
+                                    </div>
+                                </div>
+
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-3">
+                                        <label class="form-label text-light small">Operating Systems</label>
+                                        <input type="number" class="form-control bg-dark text-light border-secondary" id="input_os_score">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label text-light small">DBMS</label>
+                                        <input type="number" class="form-control bg-dark text-light border-secondary" id="input_dbms_score">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label text-light small">Computer Networks</label>
+                                        <input type="number" class="form-control bg-dark text-light border-secondary" id="input_networks_score">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label text-light small">Communication Score</label>
+                                        <input type="number" class="form-control bg-dark text-light border-secondary" id="input_communication_score">
+                                    </div>
+                                </div>
+
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-3">
+                                        <label class="form-label text-light small">Internships Count</label>
+                                        <input type="number" class="form-control bg-dark text-light border-secondary" id="input_internships_count">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label text-light small">Projects Count</label>
+                                        <input type="number" class="form-control bg-dark text-light border-secondary" id="input_projects_count">
+                                    </div>
+                                </div>
+
+                                <div class="text-end">
+                                    <button type="submit" class="btn btn-primary px-4 py-2">
+                                        <i class="fas fa-calculator me-1"></i> Update Profile & Predict Placement
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Scripts -->
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/viva.js"></script>
+    <script src="/static/js/ats.js"></script>
+    <script src="/static/js/coding.js"></script>
+
+    <script>
+        // ML Benchmarks Tab Script
+        let benchmarkChartInstance = null;
+        async function loadMLBenchmarks() {
+            try {
+                const res = await fetch('/api/ml/benchmarks');
+                const data = await res.json();
+                if (data.status === 'success') {
+                    // Populate comparison table
+                    const tbody = document.getElementById('benchmarkModelsTableBody');
+                    if (tbody) {
+                        tbody.innerHTML = data.models.map(m => `
+                            <tr>
+                                <td><strong class="text-light">${m.algorithm}</strong></td>
+                                <td><span class="badge bg-info text-dark">${m.accuracy}%</span></td>
+                                <td>${m.precision}%</td>
+                                <td>${m.recall}%</td>
+                                <td><strong>${m.f1_score}%</strong></td>
+                                <td><span class="badge bg-success">${m.roc_auc}</span></td>
+                                <td><code>${m.training_time}</code></td>
+                                <td><span class="badge bg-${m.badge}">${m.role}</span></td>
+                            </tr>
+                        `).join('');
+                    }
+
+                    // Feature Importance Chart
+                    const canvas = document.getElementById('featureImportanceChart');
+                    if (canvas) {
+                        const ctx = canvas.getContext('2d');
+                        if (benchmarkChartInstance) benchmarkChartInstance.destroy();
+                        benchmarkChartInstance = new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: data.features.map(f => f.feature),
+                                datasets: [{
+                                    label: 'Feature Importance (%)',
+                                    data: data.features.map(f => f.importance_pct),
+                                    backgroundColor: ['#3b82f6', '#10b981', '#06b6d4', '#f59e0b', '#8b5cf6', '#ec4899'],
+                                    borderRadius: 6
+                                }]
+                            },
+                            options: {
+                                indexAxis: 'y',
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: { legend: { display: false } },
+                                scales: {
+                                    x: { beginAtZero: true, max: 32, grid: { color: 'rgba(255,255,255,0.08)' } },
+                                    y: { grid: { display: false } }
+                                }
+                            }
+                        });
+                    }
+                }
+            } catch (err) {
+                console.error('Error loading ML benchmarks:', err);
+            }
+        }
+
+        const benchBtn = document.getElementById('tab-benchmarks-btn');
+        if (benchBtn) {
+            benchBtn.addEventListener('shown.bs.tab', loadMLBenchmarks);
+        }
+    </script>
+</body>
+</html>
